@@ -1,0 +1,28 @@
+.badge {
+  border-radius: 999px;
+  padding: 4px 10px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+
+.ok {
+  background: #d7f4ec;
+  color: #0b6b5b;
+}
+
+.warn {
+  background: #faebcb;
+  color: #9d5f09;
+}
+
+.danger {
+  background: #f9d9d7;
+  color: #8e2f28;
+}
+
+.muted {
+  background: #e4e9ee;
+  color: #536270;
+}

@@ -1,0 +1,118 @@
+.page {
+  display: grid;
+  gap: 18px;
+}
+
+.title {
+  font-size: 28px;
+}
+
+.grid {
+  display: grid;
+  gap: 12px;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+}
+
+.card {
+  border: 1px solid var(--border);
+  background: var(--surface);
+  border-radius: 12px;
+  box-shadow: var(--shadow);
+  padding: 14px;
+}
+
+.cardLabel {
+  color: var(--ink-muted);
+  font-size: 13px;
+}
+
+.cardValue {
+  margin-top: 6px;
+  font-size: 26px;
+  font-weight: 800;
+}
+
+.tableWrap {
+  border: 1px solid var(--border);
+  background: var(--surface);
+  border-radius: 12px;
+  box-shadow: var(--shadow);
+  overflow: auto;
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 720px;
+}
+
+.table th,
+.table td {
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--border);
+  text-align: left;
+  font-size: 14px;
+}
+
+.table th {
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--ink-muted);
+}
+
+.rowActions {
+  display: flex;
+  gap: 6px;
+}
+
+.button,
+.buttonDanger,
+.buttonGhost {
+  border: 0;
+  border-radius: 7px;
+  padding: 7px 9px;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.button {
+  background: var(--primary);
+  color: #fff;
+}
+
+.buttonDanger {
+  background: var(--danger);
+  color: #fff;
+}
+
+.buttonGhost {
+  border: 1px solid var(--border);
+  background: var(--surface);
+}
+
+.formGrid {
+  display: grid;
+  gap: 8px;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+}
+
+.input,
+.select {
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 9px;
+  width: 100%;
+  background: #fff;
+}
+
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.error {
+  color: var(--danger);
+  font-size: 13px;
+}

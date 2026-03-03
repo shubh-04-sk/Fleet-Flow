@@ -1,0 +1,86 @@
+.root {
+  display: grid;
+  grid-template-columns: 250px 1fr;
+  min-height: 100vh;
+}
+
+.sidebar {
+  background: linear-gradient(180deg, #113449 0%, #142736 100%);
+  color: #e7edf1;
+  padding: 28px 18px;
+}
+
+.brand {
+  font-size: 28px;
+}
+
+.caption {
+  margin-top: 4px;
+  color: #9bb0bc;
+}
+
+.nav {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 20px;
+}
+
+.navLink {
+  display: block;
+  padding: 10px 12px;
+  border-radius: 8px;
+  color: #d9e4ea;
+}
+
+.active {
+  background: rgba(255, 255, 255, 0.15);
+}
+
+.main {
+  padding: 24px;
+}
+
+.header {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow);
+  border-radius: 12px;
+  padding: 14px 18px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.role {
+  display: block;
+  color: var(--ink-muted);
+  font-size: 12px;
+}
+
+.logoutButton {
+  border: 0;
+  border-radius: 8px;
+  background: var(--ink);
+  color: #fff;
+  padding: 8px 12px;
+  cursor: pointer;
+}
+
+.content {
+  margin-top: 20px;
+}
+
+@media (max-width: 960px) {
+  .root {
+    grid-template-columns: 1fr;
+  }
+  .sidebar {
+    padding: 14px;
+  }
+  .nav {
+    flex-direction: row;
+    overflow: auto;
+    padding-bottom: 4px;
+  }
+}

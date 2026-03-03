@@ -1,0 +1,146 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+enum Role {
+  FLEET_MANAGER
+  DISPATCHER
+  SAFETY_OFFICER
+  FINANCIAL_ANALYST
+}
+
+enum VehicleStatus {
+  AVAILABLE
+  ON_TRIP
+  IN_SHOP
+  RETIRED
+}
+
+enum DriverStatus {
+  ON_DUTY
+  ON_TRIP
+  SUSPENDED
+}
+
+enum TripStatus {
+  DRAFT
+  DISPATCHED
+  COMPLETED
+  CANCELLED
+}
+
+enum MaintenanceType {
+  PREVENTIVE
+  REACTIVE
+}
+
+enum ExpenseType {
+  FUEL
+  MAINTENANCE
+  OTHER
+}
+
+model User {
+  id           String   @id @default(cuid())
+  email        String   @unique
+  passwordHash String
+  name         String
+  role         Role
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+}
+
+model Vehicle {
+  id                String           @id @default(cuid())
+  licensePlate      String           @unique
+  model             String
+  loadCapacityKg    Float
+  odometerKm        Float
+  status            VehicleStatus    @default(AVAILABLE)
+  purchaseCost      Float            @default(0)
+  trips             Trip[]
+  maintenanceLogs   MaintenanceLog[]
+  fuelLogs          FuelLog[]
+  expenses          Expense[]
+  createdAt         DateTime         @default(now())
+  updatedAt         DateTime         @updatedAt
+}
+
+model Driver {
+  id                String        @id @default(cuid())
+  fullName          String
+  licenseNumber     String        @unique
+  licenseExpiryDate DateTime
+  safetyScore       Int           @default(100)
+  status            DriverStatus  @default(ON_DUTY)
+  trips             Trip[]
+  createdAt         DateTime      @default(now())
+  updatedAt         DateTime      @updatedAt
+}
+
+model Trip {
+  id            String      @id @default(cuid())
+  referenceCode String      @unique
+  origin        String
+  destination   String
+  distanceKm    Float
+  cargoWeightKg Float
+  status        TripStatus  @default(DRAFT)
+  dispatchedAt  DateTime?
+  completedAt   DateTime?
+  cancelledAt   DateTime?
+  vehicleId     String
+  driverId      String
+  vehicle       Vehicle     @relation(fields: [vehicleId], references: [id], onDelete: Restrict)
+  driver        Driver      @relation(fields: [driverId], references: [id], onDelete: Restrict)
+  expenses      Expense[]
+  createdAt     DateTime    @default(now())
+  updatedAt     DateTime    @updatedAt
+}
+
+model MaintenanceLog {
+  id             String           @id @default(cuid())
+  vehicleId      String
+  vehicle        Vehicle          @relation(fields: [vehicleId], references: [id], onDelete: Restrict)
+  type           MaintenanceType
+  description    String
+  cost           Float
+  startedAt      DateTime         @default(now())
+  completedAt    DateTime?
+  isCompleted    Boolean          @default(false)
+  maintenanceExpense Expense?
+  createdAt      DateTime         @default(now())
+  updatedAt      DateTime         @updatedAt
+}
+
+model FuelLog {
+  id         String   @id @default(cuid())
+  vehicleId  String
+  vehicle    Vehicle  @relation(fields: [vehicleId], references: [id], onDelete: Restrict)
+  liters     Float
+  cost       Float
+  date       DateTime
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+}
+
+model Expense {
+  id               String           @id @default(cuid())
+  vehicleId        String?
+  tripId           String?
+  maintenanceLogId String?          @unique
+  type             ExpenseType
+  amount           Float
+  note             String
+  occurredAt       DateTime
+  vehicle          Vehicle?         @relation(fields: [vehicleId], references: [id], onDelete: SetNull)
+  trip             Trip?            @relation(fields: [tripId], references: [id], onDelete: SetNull)
+  maintenanceLog   MaintenanceLog?  @relation(fields: [maintenanceLogId], references: [id], onDelete: SetNull)
+  createdAt        DateTime         @default(now())
+  updatedAt        DateTime         @updatedAt
+}
